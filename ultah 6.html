@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Birthday Celebration</title>
+    <link rel="stylesheet" href="style6.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div id="balloon-container"></div>
+        <div id="wishes-container"></div>
+
+        <div class="card-mega">
+            <div class="photo-wrap">
+                <div class="spinning-border"></div>
+                <img src="foto1.jpeg" alt="Foto" class="profile-img">
+            </div>
+
+            <div class="content">
+                <h2 class="wish-title">HAPPY BIRTHDAY!</h2>
+                <h1 class="receiver-name">Rizal ku sayang</h1>
+                
+                <div class="message-box">
+                    <p>Selamat ulang tahun sayang! Semoga seiring bertambahnya usia, segala urusan km makin lancar, sehat terus, semua impian km satu-satu jadi nyata. Tetap semangat ya walaupun lagi di pondok sendirian, jangan sedih...hihi. Semoga setiap tantangan yang datang malah bikin km makin dewasa, makin kuat, dan setiap pencapaian km mau sekecil apa pun itu bisa kita syukuri sama orang-orang terdekat. Pokoknya do'a terbaik buat semua rencana km ke depannya. Maaf yaa aku bikin ini masih jelek, semoga km suka. Happy Birthday Sayang.</p>      </div>
+
+                <div class="divider-luxury">(づ￣ 3￣)づ</div>
+
+                <div class="from-section">
+                    <span>With Love From:</span>
+                    <h3 class="sender-name">Melda</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wishes = [
+            "WISH YOU ALL THE BEST!", 
+            "BARAKALLAH FII UMRIK", 
+            "STAY AWESOME", 
+            "MAKIN SUKSES!", 
+            "HAPPY DAY!", 
+            "SEHAT SELALU!",
+            "LEVEL UP!",
+            "MAKIN GANTENG!",
+            "MAKIN SAYANG MELDA xixi",
+            "POKOKNYA TERBAIK!"
+        ];
+
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            const balloon = document.createElement('div');
+            const colors = ['#00d2ff', '#ffffff', '#333333', '#007bff'];
+            
+            balloon.className = 'balloon-fly';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            container.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 8000);
+        }
+
+        function createWishText() {
+            const container = document.getElementById('wishes-container');
+            const text = document.createElement('div');
+            text.className = 'floating-wish-text';
+            text.innerText = wishes[Math.floor(Math.random() * wishes.length)];
+            
+            text.style.top = Math.random() * 80 + 10 + 'vh'; // Biar tidak terlalu ke atas/bawah
+            text.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            text.style.fontSize = (Math.random() * 0.5 + 1) + 'rem';
+            
+            container.appendChild(text);
+            setTimeout(() => text.remove(), 12000);
+        }
+
+        // Interval kemunculan
+        setInterval(createBalloon, 600);
+        setInterval(createWishText, 1500);
+    </script>
+</body>
+</html>
